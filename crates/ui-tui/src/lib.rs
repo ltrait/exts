@@ -86,26 +86,41 @@ where
     }
 
     fn enter<B: Backend + Write>(&self, terminal: &mut Terminal<B>) -> Result<()> {
-        execute!(
-            terminal.backend_mut(),
-            crossterm::terminal::EnterAlternateScreen,
-            crossterm::event::EnableMouseCapture
-        )?;
-        enable_raw_mode()?;
-        terminal.clear()?;
+        use ratatui::Viewport;
+
+        match &self.config.viewport {
+            Viewport::Fullscreen => {
+                execute!(
+                    terminal.backend_mut(),
+                    crossterm::terminal::EnterAlternateScreen,
+                    crossterm::event::EnableMouseCapture
+                )?;
+                enable_raw_mode()?;
+                terminal.clear()?;
+            }
+            Viewport::Inline(_) | Viewport::Fixed(_) => {
+                enable_raw_mode()?;
+            }
+        }
 
         Ok(())
     }
 
     fn exit<B: Backend + Write>(&self, terminal: &mut Terminal<B>) -> Result<()> {
-        execute!(
-            terminal.backend_mut(),
-            crossterm::terminal::LeaveAlternateScreen,
-            crossterm::event::DisableMouseCapture
-        )?;
-
-        disable_raw_mode()?;
-        ratatui::restore();
+        match &self.config.viewport {
+            Viewport::Fullscreen => {
+                execute!(
+                    terminal.backend_mut(),
+                    crossterm::terminal::LeaveAlternateScreen,
+                    crossterm::event::DisableMouseCapture
+                )?;
+                disable_raw_mode()?;
+                ratatui::restore();
+            }
+            Viewport::Inline(_) | Viewport::Fixed(_) => {
+                disable_raw_mode()?;
+            }
+        }
 
         Ok(())
     }
