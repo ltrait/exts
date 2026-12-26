@@ -1,6 +1,6 @@
 [package]
 name = "ltrait-source-desktop"
-version = "0.7.0"
+version = "0.7.1"
 edition.workspace = true
 
 description = "A source of FreeDesktopOrg's Desktop Entry for ltrait"
@@ -18,8 +18,8 @@ license.workspace = true
 ltrait = { workspace = true }
 
 freedesktop-icons = "0.4.0"
-freedesktop-desktop-entry = "0.7.8"
-base64 = "0.22.1"
+freedesktop-desktop-entry = "0.8.4"
+base64 = "0.23.1"
 image = "0.25.5"
 
 thiserror = "2.0.12"
